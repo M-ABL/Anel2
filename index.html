@@ -114,11 +114,16 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
   <div class="pad script in" style="--d:.7s" id="p1"></div>
   <div class="oro in" style="--d:.9s;font-size:1.4rem" id="amp">&amp;</div>
   <div class="pad script in" style="--d:1.1s" id="p2"></div>
+  <div id="abuB">
+   <div class="nm in" style="--d:1.4s;font-size:1.3rem;margin-top:26px">Con el apoyo de mis abuelos</div>
+   <div class="linea in" style="--d:1.6s;margin:8px auto"></div>
+   <div id="abu" class="in" style="--d:1.8s"></div>
+  </div>
  </section>
 
  <!-- 5 padrinos -->
  <section class="sl" id="sPad">
-  <div class="script in" style="font-size:2.6rem">mis padrinos</div>
+  <div class="script in" style="font-size:2.6rem" id="padrT">mis padrinos</div>
   <div class="linea in" style="--d:.3s"></div>
   <div id="padrinos"></div>
  </section>
@@ -170,17 +175,18 @@ var DATOS={
   nombre:"Anel Guadalupe Cruz Mollo",
   foto:"anel1.jfif",                   /* foto en la misma carpeta que este archivo */
   padres:["Viviana Elisa Mollo Condori"],   /* puedes poner 1 o 2 nombres */
-  padrinos:[],                         /* ejemplo: [{rol:"MADRINA DE ANILLO",nombre:"Lic. Nombre Apellido"}] — si lo dejas vacío, esa página se omite */
+  abuelos:["Santiago Mollo Foronda","Sra. Francisca Condori"],   /* déjalo vacío [] para ocultar */
+  padrinos:[{rol:"PADRINO DE ANILLO",nombre:"Santos Colque Rodriguez"}],                         /* ejemplo: [{rol:"MADRINA DE ANILLO",nombre:"Lic. Nombre Apellido"}] — si lo dejas vacío, esa página se omite */
   acto:{
-    lugar:"Colegio Gran Chichas Tupiza",
-    direccion:"Calle Daniel Campos (San Antonio)",
-    hora:"14:00 hrs.",
+    lugar:"Coliseo Moises Terrazas",
+    direccion:"Av. Pedro Arraya",
+    hora:"08:30 hrs.",
     mapaUrl:""                         /* opcional: enlace exacto de Google Maps */
   },
   recepcion:{                          /* la cena en honor a la promocionada */
-    lugar:"Nombre del lugar",          /* ← CAMBIA ESTO */
-    direccion:"Dirección del lugar",   /* ← CAMBIA ESTO */
-    hora:"20:00 hrs.",
+    lugar:"Salon",          /* ← CAMBIA ESTO */
+    direccion:"Av. Antonio Pizarro entre Isabela catolica Nro 46",   /* ← CAMBIA ESTO */
+    hora:"17:30 hrs.",
     mapaUrl:""                         /* opcional: enlace exacto de Google Maps */
   },
   whatsapp:"59174255994",
@@ -192,6 +198,8 @@ $('nom').textContent=DATOS.nombre;$('nom2').textContent=DATOS.nombre.toUpperCase
 $('p1').textContent=DATOS.padres[0];
 if(DATOS.padres[1])$('p2').textContent=DATOS.padres[1];
 else{$('p2').style.display=$('amp').style.display='none';$('padT').innerHTML='Con el apoyo y amor<br>de mi madre'}
+if(DATOS.abuelos&&DATOS.abuelos.length)$('abu').innerHTML=DATOS.abuelos.map(function(n){return '<div class="pad script" style="font-size:1.55rem">'+n+'</div>'}).join('<div class="oro" style="font-size:1.1rem">&amp;</div>');else $('abuB').style.display='none';
+if(DATOS.padrinos.length===1)$('padrT').textContent='mi padrino';
 var A=DATOS.acto,C=DATOS.recepcion;
 $('actoL').textContent=A.lugar;$('actoD').textContent=A.direccion;$('actoH').textContent=A.hora;
 $('recL').textContent=C.lugar;$('recD').textContent=C.direccion;$('recH').textContent=C.hora;
