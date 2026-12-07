@@ -60,7 +60,7 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
 #dots{position:absolute;bottom:94px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:6;pointer-events:none}
 #dots i{width:6px;height:6px;border-radius:50%;background:rgba(220,187,112,.35);transition:.3s}
 #dots i.on{background:var(--g2);transform:scale(1.4)}
-#mus{position:absolute;top:92px;right:14px;z-index:7;width:38px;height:38px;border-radius:50%;border:1px solid var(--g);background:rgba(90,15,34,.7);color:var(--g2);font-size:1rem;cursor:pointer;opacity:.75}
+#mus{position:absolute;top:92px;right:14px;z-index:7;width:38px;height:38px;border-radius:50%;border:1px solid var(--g);background:rgba(90,15,34,.7);color:var(--g2);font-size:1rem;cursor:pointer;display:none}
 #mus.off::after{content:"";position:absolute;left:9px;right:9px;top:50%;border-top:2px solid var(--g2);transform:rotate(-45deg)}
 #mus.pulso{animation:pul 1.6s infinite}
 @keyframes pul{50%{box-shadow:0 0 0 7px rgba(240,217,154,.25)}}
@@ -77,8 +77,8 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
  <svg class="band top"><rect width="100%" height="84" fill="url(#pat)"/></svg>
  <svg class="band bot"><rect width="100%" height="84" fill="url(#pat)"/></svg>
  <canvas id="lluvia"></canvas>
- <button id="mus" class="off pulso" aria-label="Habilitar música">♪</button>
- <div id="musT">Toca aquí para habilitar la música</div>
+ <button id="mus" class="pulso" aria-label="Apagar música">♪</button>
+ <div id="musT" class="chau">Apagar música aquí</div>
  <div id="dots"></div>
 
  <!-- 0 sobre -->
@@ -264,6 +264,7 @@ var abierto=false;
 function abrir(){
  if(abierto)return;abierto=true;$('sobre').classList.add('open');
  lluvia();
+ if(!on)musica(true);mostrarMus();
  setTimeout(function(){ir(1)},1900);
 }
 var app=$('app');
@@ -304,7 +305,12 @@ function musica(v){
  else sinte(v);
 }
 $('mus').onclick=function(e){e.stopPropagation();musica(!on)};
-setTimeout(function(){$('musT').classList.add('chau')},9000);
+function mostrarMus(){
+ $('mus').style.display='block';var t=$('musT');t.classList.remove('chau');
+ clearTimeout(mostrarMus.t);mostrarMus.t=setTimeout(function(){t.classList.add('chau')},7000);
+}
+/* intenta sonar al cargar; si el navegador lo bloquea, suena al tocar el sobre */
+if(aud)aud.play().then(function(){on=true;mostrarMus()}).catch(function(){});
 </script>
 </body>
 </html>
