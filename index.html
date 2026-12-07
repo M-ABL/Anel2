@@ -109,10 +109,10 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
 
  <!-- 4 padres -->
  <section class="sl">
-  <div class="nm in">Con el apoyo y amor<br>de mis padres</div>
+  <div class="nm in" id="padT">Con el apoyo y amor<br>de mis padres</div>
   <div class="linea in" style="--d:.4s"></div>
   <div class="pad script in" style="--d:.7s" id="p1"></div>
-  <div class="oro in" style="--d:.9s;font-size:1.4rem">&amp;</div>
+  <div class="oro in" style="--d:.9s;font-size:1.4rem" id="amp">&amp;</div>
   <div class="pad script in" style="--d:1.1s" id="p2"></div>
  </section>
 
@@ -132,13 +132,29 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
   <div class="in" style="--d:.9s">
    <div class="rol" style="margin-top:4px">ACTO</div>
    <div style="font-size:1.25rem" id="actoL"></div>
-   <div class="oro" style="font-size:1.1rem" id="actoH"></div>
-   <div id="rec"></div>
+   <div style="font-size:1rem;font-style:italic" id="actoD"></div>
+   <div class="oro" style="font-size:1.1rem;margin-top:4px" id="actoH"></div>
+   <div style="font-size:1rem;font-style:italic;margin-top:16px;max-width:290px">Al finalizar el acto, te invito a compartir una cena en honor a la promocionada.</div>
   </div>
   <a class="btn in" style="--d:1.2s" id="como" target="_blank" rel="noopener">CÓMO LLEGAR</a>
  </section>
 
- <!-- 7 te espero -->
+ <!-- 7 cena -->
+ <section class="sl">
+  <div class="script in" style="font-size:2.8rem;line-height:1.1">Cena en honor</div>
+  <div class="sub in" style="--d:.3s">A LA PROMOCIONADA</div>
+  <div class="linea in" style="--d:.6s"></div>
+  <div class="in" style="--d:.9s">
+   <div class="rol" style="margin-top:4px">LUGAR</div>
+   <div style="font-size:1.3rem" id="recL"></div>
+   <div style="font-size:1rem;font-style:italic" id="recD"></div>
+   <div class="rol">HORA</div>
+   <div class="oro" style="font-size:1.2rem" id="recH"></div>
+  </div>
+  <a class="btn in" style="--d:1.2s" id="como2" target="_blank" rel="noopener">CÓMO LLEGAR</a>
+ </section>
+
+ <!-- 8 te espero -->
  <section class="sl">
   <div class="aro in" style="width:min(48vw,190px)"><div class="ft"></div></div>
   <div class="script in" style="--d:.5s;font-size:3.4rem;margin-top:14px">¡Te espero!</div>
@@ -152,24 +168,36 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
 /* ====== EDITA TUS DATOS AQUÍ ====== */
 var DATOS={
   nombre:"Anel Guadalupe Cruz Mollo",
-  foto:"anel.jfif",                    /* foto en la misma carpeta que este archivo */
-  padres:["Nombre del padre","Nombre de la madre"],
-  padrinos:[],                         /* ejemplo: [{rol:"MADRINA DE ANILLO",nombre:"Lic. Nombre Apellido"},{rol:"PADRINO DE BOUQUET",nombre:"Ing. Nombre Apellido"}] — si lo dejas vacío, esa página se omite */
-  acto:{lugar:"Iglesia Tupiza",hora:"20:00 hrs."},
-  recepcion:{lugar:"",hora:""},        /* opcional: ej. {lugar:"Salón ...",hora:"21:00 hrs."} */
-  direccion:"Iglesia, Tupiza, Bolivia",
-  mapaUrl:"",                          /* opcional: enlace exacto de Google Maps */
+  foto:"anel1.jfif",                   /* foto en la misma carpeta que este archivo */
+  padres:["Viviana Elisa Mollo Condori"],   /* puedes poner 1 o 2 nombres */
+  padrinos:[],                         /* ejemplo: [{rol:"MADRINA DE ANILLO",nombre:"Lic. Nombre Apellido"}] — si lo dejas vacío, esa página se omite */
+  acto:{
+    lugar:"Colegio Gran Chichas Tupiza",
+    direccion:"Calle Daniel Campos (San Antonio)",
+    hora:"14:00 hrs.",
+    mapaUrl:""                         /* opcional: enlace exacto de Google Maps */
+  },
+  recepcion:{                          /* la cena en honor a la promocionada */
+    lugar:"Nombre del lugar",          /* ← CAMBIA ESTO */
+    direccion:"Dirección del lugar",   /* ← CAMBIA ESTO */
+    hora:"20:00 hrs.",
+    mapaUrl:""                         /* opcional: enlace exacto de Google Maps */
+  },
   whatsapp:"59174255994",
   mensaje:"Hola, confirmo mi asistencia a la promoción de Anel."
 };
 /* =================================== */
 var $=function(i){return document.getElementById(i)};
 $('nom').textContent=DATOS.nombre;$('nom2').textContent=DATOS.nombre.toUpperCase();
-$('p1').textContent=DATOS.padres[0];$('p2').textContent=DATOS.padres[1];
-$('actoL').textContent=DATOS.acto.lugar;$('actoH').textContent=DATOS.acto.hora;
-if(DATOS.recepcion.lugar)$('rec').innerHTML='<div class="rol">RECEPCIÓN SOCIAL</div><div style="font-size:1.25rem">'+DATOS.recepcion.lugar+'</div><div class="oro" style="font-size:1.1rem">'+DATOS.recepcion.hora+'</div>';
+$('p1').textContent=DATOS.padres[0];
+if(DATOS.padres[1])$('p2').textContent=DATOS.padres[1];
+else{$('p2').style.display=$('amp').style.display='none';$('padT').innerHTML='Con el apoyo y amor<br>de mi madre'}
+var A=DATOS.acto,C=DATOS.recepcion;
+$('actoL').textContent=A.lugar;$('actoD').textContent=A.direccion;$('actoH').textContent=A.hora;
+$('recL').textContent=C.lugar;$('recD').textContent=C.direccion;$('recH').textContent=C.hora;
 $('padrinos').innerHTML=DATOS.padrinos.map(function(p,i){return '<div class="in" style="--d:'+(.5+i*.3)+'s"><div class="rol">'+p.rol+'</div><div class="pad script" style="font-size:1.5rem">'+p.nombre+'</div></div>'}).join('');
-$('como').href=DATOS.mapaUrl||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(DATOS.direccion);
+function mapa(o,extra){return o.mapaUrl||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(o.lugar+", "+o.direccion+", "+extra)}
+$('como').href=mapa(A,"Tupiza, Bolivia");$('como2').href=mapa(C,"Tupiza, Bolivia");
 $('wa').href="https://wa.me/"+DATOS.whatsapp+"?text="+encodeURIComponent(DATOS.mensaje);
 
 /* flores del marco */
