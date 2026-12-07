@@ -67,6 +67,11 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
 #musT{position:absolute;top:94px;right:60px;z-index:7;background:var(--g);color:var(--v1);font-family:'Playfair Display',serif;font-size:.78rem;letter-spacing:.04em;padding:8px 14px;border-radius:20px;pointer-events:none;transition:opacity .8s;max-width:200px}
 #musT::after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left-color:var(--g);border-right:0}
 #musT.chau{opacity:0}
+#info{position:absolute;top:92px;left:14px;z-index:7;width:38px;height:38px;border-radius:50%;border:1px solid var(--g);background:rgba(90,15,34,.7);color:var(--g2);font:italic 1.1rem 'Playfair Display',serif;cursor:pointer;display:none}
+#guia{position:absolute;left:0;right:0;bottom:116px;display:flex;justify-content:space-between;padding:0 18px;z-index:6;pointer-events:none;transition:opacity .8s}
+#guia.chau{opacity:0}
+#guia div{background:rgba(220,187,112,.94);color:var(--v1);font-family:'Playfair Display',serif;font-size:.72rem;line-height:1.25;padding:7px 12px;border-radius:14px;text-align:center}
+#guia small{display:block;font-size:.58rem;letter-spacing:.14em}
 :focus-visible{outline:2px solid var(--g2);outline-offset:3px}
 </style>
 </head>
@@ -80,6 +85,8 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
  <button id="mus" class="pulso" aria-label="Apagar música">♪</button>
  <div id="musT" class="chau">Apagar música aquí</div>
  <div id="dots"></div>
+ <div id="guia" class="chau"><div><small>TOCA AQUÍ</small>‹ para ir atrás</div><div><small>TOCA AQUÍ</small>para ir adelante ›</div></div>
+ <button id="info" aria-label="Cómo navegar">i</button>
 
  <!-- 0 sobre -->
  <section class="sl act" id="s0">
@@ -265,7 +272,7 @@ function abrir(){
  if(abierto)return;abierto=true;$('sobre').classList.add('open');
  lluvia();
  if(!on)musica(true);mostrarMus();
- setTimeout(function(){ir(1)},1900);
+ setTimeout(function(){ir(1);mostrarGuia()},1900);
 }
 var app=$('app');
 app.addEventListener('click',function(e){
@@ -305,6 +312,11 @@ function musica(v){
  else sinte(v);
 }
 $('mus').onclick=function(e){e.stopPropagation();musica(!on)};
+function mostrarGuia(){
+ var g=$('guia');g.classList.remove('chau');$('info').style.display='block';
+ clearTimeout(mostrarGuia.t);mostrarGuia.t=setTimeout(function(){g.classList.add('chau')},8000);
+}
+$('info').onclick=function(e){e.stopPropagation();mostrarGuia()};
 function mostrarMus(){
  $('mus').style.display='block';var t=$('musT');t.classList.remove('chau');
  clearTimeout(mostrarMus.t);mostrarMus.t=setTimeout(function(){t.classList.add('chau')},7000);
