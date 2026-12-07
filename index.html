@@ -103,7 +103,7 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
  <!-- 3 mensaje -->
  <section class="sl">
   <div class="marco in"><div>
-   Con la bendición de Dios y el amor de mis padres, hoy dejo atrás una etapa maravillosa de mi vida para dar inicio a un camino lleno de sueños e ilusiones.<br><br>Será un honor contar con tu presencia en el festejo de mi promoción.
+   Con la bendición de Dios y el amor de mis padres, hoy dejo atrás una etapa maravillosa de mi vida para dar inicio a un camino lleno de sueños e ilusiones.<br><br>Será un honor contar con tu presencia en el acto y cena en honor a mi promoción.
   </div></div>
  </section>
 
@@ -161,10 +161,10 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
 
  <!-- 8 te espero -->
  <section class="sl">
-  <div class="aro in" style="width:min(48vw,190px)"><div class="ft"></div></div>
-  <div class="script in" style="--d:.5s;font-size:3.4rem;margin-top:14px">¡Te espero!</div>
+  <div class="aro in" style="width:min(32vw,15vh,120px);padding:6px"><div class="ft" data-f="2"></div></div>
+  <div class="script in" style="--d:.5s;font-size:2.9rem;line-height:1.1;margin-top:10px">¡Te espero!</div>
   <div class="sub in" style="--d:.8s" id="nom2"></div>
-  <div class="in" style="--d:1.1s;font-size:1rem;margin-top:16px">Confirma tu asistencia hasta el 8 de diciembre</div>
+  <div class="in" style="--d:1.1s;font-size:1rem;margin-top:10px;line-height:1.3">Confirma tu asistencia hasta el 8 de diciembre</div>
   <a class="btn fill in" style="--d:1.3s" id="wa" target="_blank" rel="noopener">CONFIRMAR POR WHATSAPP</a>
  </section>
 </div>
@@ -173,10 +173,11 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
 /* ====== EDITA TUS DATOS AQUÍ ====== */
 var DATOS={
   nombre:"Anel Guadalupe Cruz Mollo",
-  foto:"anel1.jfif",                   /* foto en la misma carpeta que este archivo */
+  foto:"anel1.jfif",                   /* foto principal, en la misma carpeta que este archivo */
+  foto2:"anel2.jfif",                  /* segunda foto, en la página final "¡Te espero!" */
   padres:["Viviana Elisa Mollo Condori"],   /* puedes poner 1 o 2 nombres */
   abuelos:["Santiago Mollo Foronda","Sra. Francisca Condori"],   /* déjalo vacío [] para ocultar */
-  padrinos:[{rol:"PADRINO DE ANILLO",nombre:"Santos Colque Rodriguez"}],                         /* ejemplo: [{rol:"MADRINA DE ANILLO",nombre:"Lic. Nombre Apellido"}] — si lo dejas vacío, esa página se omite */
+  padrinos:[{rol:"PADRINO DE ANILLO",nombre:"Santos Colque Rodriguez"}],   /* si lo dejas vacío, esa página se omite */
   acto:{
     lugar:"Coliseo Moises Terrazas",
     direccion:"Av. Pedro Arraya",
@@ -184,8 +185,8 @@ var DATOS={
     mapaUrl:""                         /* opcional: enlace exacto de Google Maps */
   },
   recepcion:{                          /* la cena en honor a la promocionada */
-    lugar:"Salon",          /* ← CAMBIA ESTO */
-    direccion:"Av. Antonio Pizarro entre Isabela catolica Nro 46",   /* ← CAMBIA ESTO */
+    lugar:"Salon",
+    direccion:"Av. Antonio Pizarro entre Isabela catolica Nro 46",
     hora:"17:30 hrs.",
     mapaUrl:""                         /* opcional: enlace exacto de Google Maps */
   },
@@ -234,8 +235,9 @@ $('wa').href="https://wa.me/"+DATOS.whatsapp+"?text="+encodeURIComponent(DATOS.m
 var cand=[DATOS.foto,"anel.jpg","anel.jpeg","anel.png","anel.webp","anel.jfif","Anel.jpg","Anel.jfif"].filter(Boolean);
 document.querySelectorAll('.ft').forEach(function(box){
  box.innerHTML='<svg viewBox="0 0 100 100" width="60%" fill="#d88ba0"><circle cx="50" cy="38" r="18"/><path d="M12 100 C14 66 86 66 88 100Z"/></svg>';
- (function probar(n){if(n>=cand.length)return;var im=new Image();im.alt=DATOS.nombre;
-  im.onload=function(){box.innerHTML='';box.appendChild(im)};im.onerror=function(){probar(n+1)};im.src=encodeURI(cand[n])})(0);
+ var lista=box.getAttribute('data-f')==='2'?[DATOS.foto2,"anel2.jpg","anel2.jpeg","anel2.png","anel2.webp","anel2.jfif"].filter(Boolean).concat(cand):cand;
+ (function probar(n){if(n>=lista.length)return;var im=new Image();im.alt=DATOS.nombre;
+  im.onload=function(){box.innerHTML='';box.appendChild(im)};im.onerror=function(){probar(n+1)};im.src=encodeURI(lista[n])})(0);
 });
 
 /* páginas */
