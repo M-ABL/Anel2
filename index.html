@@ -60,7 +60,13 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
 #dots{position:absolute;bottom:94px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:6;pointer-events:none}
 #dots i{width:6px;height:6px;border-radius:50%;background:rgba(220,187,112,.35);transition:.3s}
 #dots i.on{background:var(--g2);transform:scale(1.4)}
-#mus{position:absolute;top:92px;right:14px;z-index:7;width:38px;height:38px;border-radius:50%;border:1px solid var(--g);background:rgba(90,15,34,.7);color:var(--g2);font-size:1rem;cursor:pointer;display:none}
+#mus{position:absolute;top:92px;right:14px;z-index:7;width:38px;height:38px;border-radius:50%;border:1px solid var(--g);background:rgba(90,15,34,.7);color:var(--g2);font-size:1rem;cursor:pointer;opacity:.75}
+#mus.off::after{content:"";position:absolute;left:9px;right:9px;top:50%;border-top:2px solid var(--g2);transform:rotate(-45deg)}
+#mus.pulso{animation:pul 1.6s infinite}
+@keyframes pul{50%{box-shadow:0 0 0 7px rgba(240,217,154,.25)}}
+#musT{position:absolute;top:94px;right:60px;z-index:7;background:var(--g);color:var(--v1);font-family:'Playfair Display',serif;font-size:.78rem;letter-spacing:.04em;padding:8px 14px;border-radius:20px;pointer-events:none;transition:opacity .8s;max-width:200px}
+#musT::after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left-color:var(--g);border-right:0}
+#musT.chau{opacity:0}
 :focus-visible{outline:2px solid var(--g2);outline-offset:3px}
 </style>
 </head>
@@ -71,7 +77,8 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
  <svg class="band top"><rect width="100%" height="84" fill="url(#pat)"/></svg>
  <svg class="band bot"><rect width="100%" height="84" fill="url(#pat)"/></svg>
  <canvas id="lluvia"></canvas>
- <button id="mus" aria-label="Música">♪</button>
+ <button id="mus" class="off pulso" aria-label="Habilitar música">♪</button>
+ <div id="musT">Toca aquí para habilitar la música</div>
  <div id="dots"></div>
 
  <!-- 0 sobre -->
@@ -190,6 +197,7 @@ var DATOS={
     hora:"17:30 hrs.",
     mapaUrl:""                         /* opcional: enlace exacto de Google Maps */
   },
+  musica:"amigos.mp3",                 /* tu canción, en la misma carpeta que este archivo (si no está, suena una melodía suave) */
   whatsapp:"59174255994",
   mensaje:"Hola, confirmo mi asistencia a la promoción de Anel."
 };
@@ -255,7 +263,7 @@ dots.style.opacity=0;
 var abierto=false;
 function abrir(){
  if(abierto)return;abierto=true;$('sobre').classList.add('open');
- $('mus').style.display='block';musica(true);lluvia();
+ lluvia();
  setTimeout(function(){ir(1)},1900);
 }
 var app=$('app');
@@ -282,14 +290,21 @@ function an(){cx.clearRect(0,0,W,H);fl.forEach(function(p){p.y+=p.v;p.sw+=p.sv;p
  cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.globalAlpha=.85;cx.beginPath();cx.ellipse(0,0,p.r*.6,p.r,0,0,6.283);cx.fill();cx.restore()});requestAnimationFrame(an)}
 function lluvia(){if(fl.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(var i=0;i<34;i++)fl.push(nu(false));an()}
 
-/* música suave generada en el navegador */
+/* música: no se reproduce sola; la persona la activa con el botón ♪ */
 var ctx,tm,on=false,nt=[261.6,329.6,392,523.3,392,329.6,293.7,349.2,440,587.3,440,349.2],k=0;
 function nota(){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=nt[k++%nt.length];
  g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(.1,ctx.currentTime+.05);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.4);
  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.5)}
-function musica(v){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();on=v;clearInterval(tm);
- if(on){ctx.resume();nota();tm=setInterval(nota,520)}$('mus').style.opacity=on?1:.5}
+var aud=null;
+if(DATOS.musica){aud=new Audio(encodeURI(DATOS.musica));aud.loop=true;aud.volume=.4}
+function sinte(v){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();clearInterval(tm);if(v){ctx.resume();nota();tm=setInterval(nota,520)}}
+function musica(v){
+ on=v;var b=$('mus');b.classList.toggle('off',!v);b.classList.remove('pulso');$('musT').classList.add('chau');
+ if(aud){if(v)aud.play().catch(function(){aud=null;if(on)sinte(true)});else aud.pause()}
+ else sinte(v);
+}
 $('mus').onclick=function(e){e.stopPropagation();musica(!on)};
+setTimeout(function(){$('musT').classList.add('chau')},9000);
 </script>
 </body>
 </html>
