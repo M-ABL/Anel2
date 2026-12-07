@@ -54,6 +54,20 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
 .rol{font-size:.68rem;letter-spacing:.25em;color:var(--txt);margin:16px 0 0}
 .pad{font-size:1.6rem;color:var(--g2);margin:2px 0}
 .dia{font-size:2.2rem}.num{font-family:'Playfair Display',serif;font-size:4.2rem;color:var(--g2);line-height:1;margin:2px 0}
+.cd{display:flex;gap:7px;justify-content:center;margin:0 0 6px}
+.cd div{width:54px;padding:6px 0 5px;border:1px solid var(--g);border-radius:6px;background:rgba(220,187,112,.1)}
+.cd b{display:block;font:600 1.3rem/1.1 'Playfair Display',serif;color:var(--g2)}
+.cd small{font-size:.5rem;letter-spacing:.14em;color:var(--g)}
+ @media (max-height:620px){
+ #sFecha{padding-top:92px;padding-bottom:96px}
+ #sFecha .dia{font-size:1.4rem!important}
+ #sFecha .num{font-size:2.6rem!important}
+ #sFecha .linea{margin:6px auto!important}
+ #sFecha .rol{margin-top:2px!important}
+ #sFecha .btn{margin-top:8px;padding:9px 22px}
+ #sFecha .cd div{padding:3px 0}
+ #sFecha .it{font-size:.9rem!important;margin-top:4px!important}
+}
 .btn{display:inline-block;margin-top:18px;padding:12px 26px;border:1px solid var(--g);border-radius:40px;background:rgba(220,187,112,.14);color:var(--g2);text-decoration:none;font-family:'Playfair Display',serif;font-size:.8rem;letter-spacing:.14em;cursor:pointer}
 .btn.fill{background:var(--g);color:var(--v1);font-weight:600}
 /* controles */
@@ -143,17 +157,21 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
  </section>
 
  <!-- 6 fecha -->
- <section class="sl">
-  <div class="dia script in">Sábado</div>
-  <div class="num in" style="--d:.3s">12</div>
+ <section class="sl" id="sFecha">
+  <div class="dia script in" style="font-size:1.9rem;line-height:1.1">Sábado</div>
+  <div class="num in" style="--d:.3s;font-size:3.5rem">12</div>
   <div class="sub in" style="--d:.5s">DE DICIEMBRE · 2026</div>
-  <div class="linea in" style="--d:.7s"></div>
+  <div class="linea in" style="--d:.7s;margin:10px auto"></div>
+  <div class="in" style="--d:.8s">
+   <div class="sub" style="font-size:.6rem;margin-bottom:5px" id="cdT">FALTAN</div>
+   <div class="cd" id="cd"><div><b id="cdD">00</b><small>DÍAS</small></div><div><b id="cdH">00</b><small>HORAS</small></div><div><b id="cdM">00</b><small>MIN</small></div><div><b id="cdS">00</b><small>SEG</small></div></div>
+  </div>
   <div class="in" style="--d:.9s">
    <div class="rol" style="margin-top:4px">ACTO</div>
    <div style="font-size:1.25rem" id="actoL"></div>
    <div style="font-size:1rem;font-style:italic" id="actoD"></div>
    <div class="oro" style="font-size:1.1rem;margin-top:4px" id="actoH"></div>
-   <div style="font-size:1rem;font-style:italic;margin-top:16px;max-width:290px">Al finalizar el acto, te invito a compartir una cena en honor a la promocionada.</div>
+   <div class="it" style="font-size:1rem;font-style:italic;margin-top:10px;max-width:290px;line-height:1.3">Al finalizar el acto, te invito a compartir una cena en honor a la promocionada.</div>
   </div>
   <a class="btn in" style="--d:1.2s" id="como" target="_blank" rel="noopener">CÓMO LLEGAR</a>
  </section>
@@ -187,6 +205,7 @@ html,body{height:100%;margin:0;background:#3a0914;overflow:hidden;font-family:'C
 /* ====== EDITA TUS DATOS AQUÍ ====== */
 var DATOS={
   nombre:"Anel Guadalupe Cruz Mollo",
+  fecha:"2026-12-12T08:30:00",         /* fecha y hora del acto, para la cuenta regresiva */
   foto:"anel1.jfif",                   /* foto principal, en la misma carpeta que este archivo */
   foto2:"anel2.jfif",                  /* segunda foto, en la página final "¡Te espero!" */
   padres:["Viviana Elisa Mollo Condori"],   /* puedes poner 1 o 2 nombres */
@@ -223,6 +242,20 @@ $('padrinos').innerHTML=DATOS.padrinos.map(function(p,i){return '<div class="in"
 function mapa(o,extra){return o.mapaUrl||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(o.lugar+", "+o.direccion+", "+extra)}
 $('como').href=mapa(A,"Tupiza, Bolivia");$('como2').href=mapa(C,"Tupiza, Bolivia");
 $('wa').href="https://wa.me/"+DATOS.whatsapp+"?text="+encodeURIComponent(DATOS.mensaje);
+
+/* cuenta regresiva */
+(function(){
+ var meta=new Date(DATOS.fecha).getTime();
+ function p(n){return String(n).padStart(2,'0')}
+ function tic(){
+  var r=meta-Date.now();
+  if(r<=0){$('cd').style.display='none';$('cdT').textContent='¡HOY ES EL GRAN DÍA!';return}
+  var t=Math.floor(r/1000);
+  $('cdD').textContent=p(Math.floor(t/86400));$('cdH').textContent=p(Math.floor(t%86400/3600));
+  $('cdM').textContent=p(Math.floor(t%3600/60));$('cdS').textContent=p(t%60);
+ }
+ tic();setInterval(tic,1000);
+})();
 
 /* flores del marco */
 (function(){
